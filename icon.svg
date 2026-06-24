@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="刷题">
+  <rect width="512" height="512" rx="96" fill="#126c64"/>
+  <path fill="#f4f0e8" d="M132 114h248c18 0 32 14 32 32v220c0 18-14 32-32 32H132c-18 0-32-14-32-32V146c0-18 14-32 32-32z"/>
+  <path fill="#c5533d" d="M158 172h196v34H158z"/>
+  <path fill="#172321" d="M158 240h196v28H158zM158 302h122v28H158z"/>
+  <path fill="#126c64" d="m329 316 54-73 30 22-80 108-58-55 26-27z"/>
+</svg>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#126c64">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="刷题">
+  <title>国企考试刷题</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">国企考试</p>
+        <h1>刷题小程序</h1>
+      </div>
+      <button class="icon-button" id="resetBtn" type="button" aria-label="重置当前练习" title="重置当前练习">↻</button>
+    </header>
+
+    <main class="content">
+      <section class="view is-active" id="practiceView" aria-labelledby="practiceTitle">
+        <div class="mode-row" role="tablist" aria-label="练习模式">
+          <button class="mode-btn is-active" data-mode="all" type="button">全部</button>
+          <button class="mode-btn" data-mode="wrong" type="button">错题</button>
+          <button class="mode-btn" data-mode="favorite" type="button">收藏</button>
+          <button class="mode-btn" data-mode="random" type="button">随机</button>
+          <button class="mode-btn" data-mode="paper" type="button">套卷</button>
+        </div>
+        <label class="paper-picker">
+          <span>选择套卷</span>
+          <select id="paperSelect"></select>
+        </label>
+
+        <div class="stats-grid" aria-label="练习统计">
+          <div class="stat">
+            <span id="totalCount">0</span>
+            <small>题目</small>
+          </div>
+          <div class="stat">
+            <span id="rightRate">0%</span>
+            <small>正确率</small>
+          </div>
+          <div class="stat">
+            <span id="wrongCount">0</span>
+            <small>错题</small>
+          </div>
+        </div>
+
+        <article class="question-panel" id="questionPanel">
+          <div class="question-meta">
+            <span id="questionIndex">第 0 题</span>
+            <span id="questionTag">综合</span>
+          </div>
+          <h2 id="practiceTitle" class="question-title">正在加载题目</h2>
+          <div class="options" id="optionsList"></div>
+          <div class="answer-result" id="answerResult" aria-live="polite"></div>
+          <div class="question-actions">
+            <button class="secondary-btn" id="prevBtn" type="button">上一题</button>
+            <button class="secondary-btn" id="favoriteBtn" type="button">☆ 收藏</button>
+            <button class="primary-btn" id="nextBtn" type="button">下一题</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="bankView" aria-labelledby="bankTitle">
+        <div class="section-head">
+          <h2 id="bankTitle">题库</h2>
+          <span id="bankSummary">0 道题</span>
+        </div>
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="searchInput" type="search" placeholder="题干、选项、分类">
+        </label>
+        <div class="question-list" id="questionList"></div>
+      </section>
+
+      <section class="view" id="essayView" aria-labelledby="essayTitle">
+        <div class="section-head">
+          <h2 id="essayTitle">大作文</h2>
+          <span id="essaySummary">0 篇</span>
+        </div>
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="essaySearchInput" type="search" placeholder="主题、素材、提纲">
+        </label>
+        <label class="essay-picker">
+          <span>选择作文主题</span>
+          <select id="essaySelect"></select>
+        </label>
+        <div class="essay-list" id="essayList"></div>
+      </section>
+
+      <section class="view" id="importView" aria-labelledby="importTitle">
+        <div class="section-head">
+          <h2 id="importTitle">导入</h2>
+          <button class="secondary-btn compact" id="loadSampleBtn" type="button">恢复内置题库</button>
+        </div>
+        <p class="hint">粘贴 JSON 题库后保存。每道题包含 question、options、answer、explanation、tag。</p>
+        <textarea id="importText" spellcheck="false"></textarea>
+        <div class="import-actions">
+          <button class="secondary-btn" id="copyTemplateBtn" type="button">填入模板</button>
+          <button class="primary-btn" id="saveImportBtn" type="button">保存题库</button>
+        </div>
+        <div class="format-box">
+          <strong>答案格式</strong>
+          <p>单选题 answer 写选项序号，例如 0；多选题写数组，例如 [0,2]；判断题可用两个选项。</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-btn is-active" data-view="practiceView" type="button">
+        <span>✓</span>
+        <small>练习</small>
+      </button>
+      <button class="nav-btn" data-view="bankView" type="button">
+        <span>☰</span>
+        <small>题库</small>
+      </button>
+      <button class="nav-btn" data-view="essayView" type="button">
+        <span>文</span>
+        <small>作文</small>
+      </button>
+      <button class="nav-btn" data-view="importView" type="button">
+        <span>＋</span>
+        <small>导入</small>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

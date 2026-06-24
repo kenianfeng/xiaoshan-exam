@@ -1,0 +1,19 @@
+{
+  "name": "国企考试刷题",
+  "short_name": "刷题",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f0e8",
+  "theme_color": "#126c64",
+  "description": "适合手机使用的国企考试刷题小程序，支持错题、收藏和导入题库。",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
