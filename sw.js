@@ -1,4 +1,4 @@
-const CACHE_NAME = "gq-exam-miniapp-v22-5000-mobile";
+const CACHE_NAME = "gq-exam-miniapp-v23-20260625-rebuild";
 const ASSETS = [
   "./",
   "./index.html",

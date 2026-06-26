@@ -261,6 +261,27 @@ h1 {
   line-height: 1.45;
 }
 
+.question-material {
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f5f8f6;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
+}
+
+.question-material[hidden] {
+  display: none;
+}
+
 .options {
   display: grid;
   gap: 10px;

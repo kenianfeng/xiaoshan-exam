@@ -54,7 +54,7 @@ const SAMPLE_QUESTIONS = [
   }
 ];
 
-const STORAGE_KEY = "gq-exam-miniapp-v11-5000-mobile";
+const STORAGE_KEY = "gq-exam-miniapp-v12-20260625-rebuild";
 const IMPORT_SAVE_LIMIT = 1200;
 let bundledQuestions = [];
 let essayTopics = [];
@@ -81,6 +81,7 @@ const els = {
   wrongCount: $("#wrongCount"),
   questionIndex: $("#questionIndex"),
   questionTag: $("#questionTag"),
+  questionMaterial: $("#questionMaterial"),
   practiceTitle: $("#practiceTitle"),
   optionsList: $("#optionsList"),
   answerResult: $("#answerResult"),
@@ -115,6 +116,7 @@ function normalizeQuestions(input) {
     const normalized = {
       id: String(item.id || `q-${Date.now()}-${index}`),
       tag: String(item.tag || "综合"),
+      material: String(item.material || ""),
       question: String(item.question),
       options: item.options.map(String),
       answer,
@@ -445,6 +447,7 @@ function renderQuestion() {
     els.questionIndex.textContent = "加载中";
     els.questionTag.textContent = "题库加载中";
     els.practiceTitle.textContent = "正在加载题库，请稍候";
+    renderMaterial(null);
     els.optionsList.innerHTML = "";
     els.answerResult.textContent = "手机端首次打开 5000 题题库可能需要几秒钟。";
     els.favoriteBtn.textContent = "收藏";
@@ -455,6 +458,7 @@ function renderQuestion() {
     els.questionIndex.textContent = "加载失败";
     els.questionTag.textContent = "题库未加载";
     els.practiceTitle.textContent = state.loadError;
+    renderMaterial(null);
     els.optionsList.innerHTML = "";
     els.answerResult.textContent = "请刷新页面；如果仍然失败，请重新上传最新的 quiz-miniapp.zip。";
     els.favoriteBtn.textContent = "收藏";
@@ -468,6 +472,7 @@ function renderQuestion() {
     els.questionIndex.textContent = "暂无题目";
     els.questionTag.textContent = state.currentMode === "wrong" ? "错题为空" : (state.currentMode === "favorite" ? "收藏为空" : "题库为空");
     els.practiceTitle.textContent = state.currentMode === "wrong" ? "当前没有错题" : (state.currentMode === "favorite" ? "当前没有收藏题" : "当前没有题目");
+    renderMaterial(null);
     els.optionsList.innerHTML = "";
     els.answerResult.textContent = "切换到全部题目，或在题库中导入新题。";
     els.favoriteBtn.textContent = "☆ 收藏";
@@ -476,10 +481,17 @@ function renderQuestion() {
 
   els.questionIndex.textContent = `第 ${state.currentIndex + 1} / ${list.length} 题`;
   els.questionTag.textContent = question.tag;
+  renderMaterial(question);
   els.practiceTitle.textContent = question.question;
   els.favoriteBtn.textContent = state.favoriteIds.includes(question.id) ? "★ 已收藏" : "☆ 收藏";
   renderOptions(question);
   renderAnswer(question);
+}
+
+function renderMaterial(question) {
+  const material = String(question?.material || "").trim();
+  els.questionMaterial.hidden = !material;
+  els.questionMaterial.textContent = material;
 }
 
 function renderOptions(question) {
